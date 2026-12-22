@@ -1,0 +1,76 @@
+.heroCard {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #18181b 0%, #27272a 100%);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 22px 20px 20px;
+  margin-bottom: 24px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a1a1aa;
+}
+
+.amount {
+  font-family: var(--font-num);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 16px;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: 14px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metricSep {
+  height: 26px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.metricLabel {
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.metricVal {
+  font-family: var(--font-num);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.metricValCount {
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

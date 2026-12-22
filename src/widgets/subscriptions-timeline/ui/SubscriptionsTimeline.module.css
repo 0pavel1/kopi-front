@@ -1,0 +1,38 @@
+.todayDivider {
+  display: grid;
+  grid-template-columns: 32px 10px 1fr;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 8px;
+}
+
+.todayLineCol {
+  grid-column: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.todayDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+
+.todayPill {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.todayPill::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  margin-left: 6px;
+}

@@ -1,0 +1,145 @@
+.hero {
+  background: linear-gradient(155deg, #18181b 0%, #27272a 100%);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.nameInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.nameInput:focus {
+  outline: none;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+.nameInput::placeholder {
+  color: #71717a;
+}
+
+.heroError {
+  color: #fca5a5;
+  font-size: 11px;
+  margin-top: -6px;
+  margin-bottom: 8px;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.priceInput {
+  width: 130px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: var(--font-num);
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.priceInput:focus {
+  outline: none;
+}
+.priceInput::placeholder {
+  color: #52525b;
+}
+
+.currPills {
+  display: flex;
+  gap: 4px;
+}
+
+.currBtn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #a1a1aa;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-family: var(--font-num);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.currBtnActive {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--dark);
+}
+
+.currencyPickerSlot {
+  padding-top: 12px;
+}
+
+.currencyPickerBox {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.currencySearchInput {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: #ffffff;
+  font-size: 13px;
+  font-family: inherit;
+  margin-bottom: 8px;
+}
+.currencySearchInput::placeholder {
+  color: #a1a1aa;
+}
+.currencySearchInput:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.currencySearchList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.currencyChipDark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.currencyChipDark:hover {
+  background: #ffffff;
+  color: var(--dark);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.group {
+  margin-bottom: 12px;
+}

@@ -1,0 +1,18 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1020px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 352px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .summaryCol {
+    position: sticky;
+    top: 28px;
+  }
+}

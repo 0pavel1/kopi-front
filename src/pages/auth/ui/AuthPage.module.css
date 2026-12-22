@@ -1,0 +1,37 @@
+.authScreen {
+  min-height: 100vh;
+  max-width: 430px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: clamp(36px, 6.5vh, 72px) 20px 110px;
+}
+
+@media (min-width: 860px) {
+  .authScreen {
+    justify-content: center;
+    padding: 48px 20px;
+  }
+}
+
+.top {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logoWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  max-width: 280px;
+  margin: 0 auto;
+}

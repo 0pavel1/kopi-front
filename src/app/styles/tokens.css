@@ -1,0 +1,36 @@
+:root {
+  /* Монохромная приглушенная палитра (60 / 30 / 10) */
+  --bg: #f5f5f4;
+  --surface: #ffffff;
+  --surface-muted: #efefed;
+  --border: #e5e5e3;
+
+  --dark: #18181b;
+  --dark-soft: #27272a;
+  --text: #18181b;
+  --text-secondary: #71717a;
+  --text-muted: #a1a1aa;
+
+  /* Приглушенные акценты */
+  --accent: #18181b;
+  --accent-hover: #27272a;
+
+  --amber-text: #8a6228;
+  --amber-bg: #f8f3ea;
+  --amber-border: #eae0ce;
+
+  --green-text: #3f624d;
+  --green-bg: #edf3ef;
+
+  --danger-text: #8c3b3b;
+  --danger-bg: #f9efef;
+
+  --radius-xl: 18px;
+  --radius-lg: 14px;
+  --radius-md: 11px;
+  --radius-pill: 999px;
+
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Unbounded', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-num: 'Unbounded', -apple-system, BlinkMacSystemFont, sans-serif;
+}

@@ -1,0 +1,97 @@
+html {
+  scrollbar-gutter: stable;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #e7e7e5;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 12px 48px rgba(24, 24, 27, 0.06);
+}
+
+@media (max-width: 480px) {
+  body {
+    background: var(--bg);
+  }
+  .app-shell {
+    max-width: 100%;
+    box-shadow: none;
+  }
+}
+
+.main-content {
+  padding: 4px 18px 104px;
+}
+
+@media (min-width: 860px) {
+  body {
+    background-color: var(--bg);
+  }
+
+  .app-shell {
+    max-width: 100%;
+    box-shadow: none;
+  }
+
+  .desktop-layout {
+    display: flex;
+    min-height: 100vh;
+    align-items: stretch;
+  }
+
+  .main-shell-stage {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .main-content {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 32px 36px 56px;
+  }
+}
+
+/* Глобальные классы типографики Unbounded + Inter (синхронизировано с Figma) */
+.num-inline {
+  font-family: var(--font-num);
+  font-size: calc(1em - 2px);
+  font-weight: 400;
+}
+
+.num-price-inline,
+.num-inline-same {
+  font-family: var(--font-num);
+  font-weight: 400;
+}
+
+.num-inline-semib {
+  font-family: var(--font-num);
+  font-weight: 600;
+}
+
+.num-card4 {
+  font-family: var(--font-num);
+  font-size: 10px;
+  font-weight: 400;
+}

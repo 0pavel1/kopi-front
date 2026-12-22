@@ -1,0 +1,5 @@
+export const env = {
+  API_URL: import.meta.env.VITE_API_URL || 'http://localhost:3000/api/v1',
+  USE_MOCK_API: import.meta.env.VITE_USE_MOCK_API !== 'false',
+  MOCK_DELAY_MS: Number(import.meta.env.VITE_MOCK_DELAY_MS ?? 1800),
+} as const;
