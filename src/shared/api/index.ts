@@ -13,6 +13,7 @@ export {
   type RegisterRequestDto,
   type LoginRequestDto,
   type TelegramAuthPayloadDto,
+  type TelegramCodeAuthPayloadDto,
   type UpdateProfileRequestDto,
   type ChangePasswordRequestDto,
   type TelegramLinkDto,

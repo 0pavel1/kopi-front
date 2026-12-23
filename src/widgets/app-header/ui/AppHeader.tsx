@@ -10,7 +10,7 @@ interface AppHeaderProps {
 
 export function AppHeader({ onProfileClick }: AppHeaderProps) {
   const { data: profile } = useProfileQuery();
-  const initial = getInitialChar(profile?.name || 'Павел');
+  const initial = getInitialChar(profile?.name || '');
 
   return (
     <header className={styles.topbar}>

@@ -98,9 +98,11 @@ export function SubscriptionDetailSheet() {
       )
   );
   const share = sub ? getUserShare(sub) : 0;
-  const rubVal = sub ? toRub(share, sub.currency, ratesData?.rates) : 0;
+  const rubVal = sub && ratesData?.rates ? toRub(share, sub.currency, ratesData.rates) : null;
   const dateFormatted = sub ? formatDayMonthLong(sub.nextDate) : '';
-  const rubHint = sub && sub.currency !== 'RUB' ? ` (~${formatRub(rubVal)})` : '';
+  const rubHint =
+    sub && sub.currency !== 'RUB' && rubVal !== null ? ` (~${formatRub(rubVal)})` : '';
+  const hasCancelUrl = Boolean(sub?.cancelUrl && sub.cancelUrl !== '#');
 
   const formatCardPlain = (name: string, last4: string) =>
     last4 ? `${name} · ${last4}` : name;
@@ -510,15 +512,17 @@ export function SubscriptionDetailSheet() {
             </div>
           )}
 
-          <div className={styles.footerGrid}>
-            <a
-              href={sub.cancelUrl || '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.cancelLink}
-            >
-              Отменить ↗
-            </a>
+          <div className={clsx(styles.footerGrid, !hasCancelUrl && styles.footerGridSingle)}>
+            {hasCancelUrl && (
+              <a
+                href={sub.cancelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.cancelLink}
+              >
+                Отменить ↗
+              </a>
+            )}
             {isArchived ? (
               <Button
                 variant="secondary"

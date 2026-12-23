@@ -8,6 +8,7 @@ import {
   type UpdateProfileRequestDto,
   type UserProfileDto,
 } from '@/shared/api';
+import { env } from '@/shared/config';
 import { useToastStore } from '@/shared/model';
 import { sessionQueryKeys } from '@/entities/session';
 
@@ -64,7 +65,11 @@ export function useLinkTelegramMutation() {
     },
     onSuccess: (res) => {
       queryClient.setQueryData(sessionQueryKeys.profile(), res.user);
-      showToast('Telegram привязан к @kopi_notify_bot');
+      if (res.user.tgLinked) {
+        showToast(`Telegram привязан к @${env.TG_BOT_USERNAME}`);
+      } else {
+        showToast('Откройте бота и нажмите Start для привязки');
+      }
     },
     onError: (err) => showToast(getApiErrorMessage(err)),
   });
@@ -114,7 +119,7 @@ export function useTestTelegramMutation() {
     mutationFn: async () => {
       await apiClient.post(API_PATHS.PROFILE.TG_TEST);
     },
-    onSuccess: () => showToast('Тестовое уведомление отправлено в @kopi_notify_bot'),
+    onSuccess: () => showToast(`Тестовое уведомление отправлено в @${env.TG_BOT_USERNAME}`),
     onError: (err) => showToast(getApiErrorMessage(err)),
   });
 }

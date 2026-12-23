@@ -69,6 +69,10 @@ export const mockApiAdapter: AxiosAdapter = async (config) => {
     return ok(config, mockDb.authSession({ email }));
   }
   if (method === 'POST' && path === API_PATHS.AUTH.TELEGRAM) {
+    const code = typeof body.code === 'string' ? body.code.trim() : '';
+    if ('code' in body && code.length < 4) {
+      fail(config, 400, 'VALIDATION_ERROR', 'Некорректный код входа');
+    }
     return ok(
       config,
       mockDb.authSession({

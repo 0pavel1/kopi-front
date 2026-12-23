@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import type { CurrencyCode, SubscriptionDto } from '@/shared/api';
 import {
   daysUntil,
-  DEFAULT_RATES_TO_RUB,
   formatMoney,
   formatRub,
   formatShortTimelineDate,
@@ -32,14 +31,14 @@ interface TimelineRowProps {
 export function SubscriptionTimelineRow({
   subscription,
   card,
-  rates = DEFAULT_RATES_TO_RUB,
+  rates,
   index = 0,
   isCancelledOccurrence = false,
   isNextUpcoming = false,
   onSelect,
 }: TimelineRowProps) {
   const share = getUserShare(subscription);
-  const rubVal = toRub(share, subscription.currency, rates);
+  const rubVal = rates ? toRub(share, subscription.currency, rates) : null;
   const { day, monthShort } = formatShortTimelineDate(subscription.nextDate);
   const isPast = !isCancelledOccurrence && isDateStrPast(subscription.nextDate);
 
@@ -47,7 +46,7 @@ export function SubscriptionTimelineRow({
     ? 'Подписка завершена'
     : subscription.shared
       ? `доля из ${formatMoney(subscription.price, subscription.currency)}`
-      : subscription.currency !== 'RUB'
+      : subscription.currency !== 'RUB' && rubVal !== null
         ? `~${formatRub(rubVal)}`
         : isPast
           ? 'прошло'
@@ -145,15 +144,17 @@ export function UrgentTrialCard({ subscription, index = 0, onSelect }: UrgentTri
           </div>
         </div>
       </div>
-      <a
-        href={subscription.cancelUrl || '#'}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={styles.trialBtn}
-        onClick={(e) => e.stopPropagation()}
-      >
-        Отменить ↗
-      </a>
+      {subscription.cancelUrl && subscription.cancelUrl !== '#' && (
+        <a
+          href={subscription.cancelUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.trialBtn}
+          onClick={(e) => e.stopPropagation()}
+        >
+          Отменить ↗
+        </a>
+      )}
     </motion.div>
   );
 }

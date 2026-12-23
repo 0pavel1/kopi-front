@@ -64,6 +64,10 @@ export interface TelegramAuthPayloadDto {
   hash: string;
 }
 
+export interface TelegramCodeAuthPayloadDto {
+  code: string;
+}
+
 export interface UpdateProfileRequestDto {
   name?: string;
   trialRemind?: TrialReminderRule;

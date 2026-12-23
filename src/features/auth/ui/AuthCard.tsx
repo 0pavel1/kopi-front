@@ -4,7 +4,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Send } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { z } from 'zod';
-import { Button, Input, SegmentedControl } from '@/shared/ui';
+import { env } from '@/shared/config';
+import { Button, Collapsible, Input, SegmentedControl } from '@/shared/ui';
 import {
   useDemoAuthMutation,
   useLoginMutation,
@@ -23,6 +24,8 @@ type AuthFormValues = z.infer<typeof authSchema>;
 
 export function AuthCard() {
   const [mode, setMode] = useState<'register' | 'login'>('register');
+  const [showTgCode, setShowTgCode] = useState(false);
+  const [tgCode, setTgCode] = useState('');
 
   const registerMut = useRegisterMutation();
   const loginMut = useLoginMutation();
@@ -32,6 +35,7 @@ export function AuthCard() {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm<AuthFormValues>({
     resolver: zodResolver(authSchema),
@@ -40,8 +44,13 @@ export function AuthCard() {
 
   const onSubmit = (values: AuthFormValues) => {
     if (mode === 'register') {
+      const cleanName = values.name?.trim() || '';
+      if (!cleanName) {
+        setError('name', { message: 'Укажите имя' });
+        return;
+      }
       registerMut.mutate({
-        name: values.name?.trim() || 'Павел',
+        name: cleanName,
         email: values.email.trim(),
         password: values.password,
       });
@@ -86,7 +95,12 @@ export function AuthCard() {
                 <label htmlFor="authName" className={styles.label}>
                   Имя
                 </label>
-                <Input id="authName" placeholder="Павел" {...register('name')} />
+                <Input
+                  id="authName"
+                  placeholder="Ваше имя"
+                  error={errors.name?.message}
+                  {...register('name')}
+                />
               </motion.div>
             )}
           </AnimatePresence>
@@ -134,11 +148,52 @@ export function AuthCard() {
           variant="telegram"
           fullWidth
           disabled={pending}
-          onClick={() => tgMut.mutate(undefined)}
+          onClick={() => setShowTgCode((v) => !v)}
         >
           <Send size={16} strokeWidth={2} />
-          <span>{tgMut.isPending ? 'Подключение...' : 'Войти через Telegram'}</span>
+          <span>{showTgCode ? 'Скрыть вход через Telegram' : 'Войти через Telegram'}</span>
         </Button>
+
+        <Collapsible open={showTgCode}>
+          <div className={styles.tgPanelSlot}>
+            <div className={styles.tgPanel}>
+              <p className={styles.tgHint}>
+                Откройте бота и отправьте команду <strong>/login</strong> (или нажмите Start по
+                ссылке ниже), затем вставьте одноразовый код:
+              </p>
+              <a
+                href={`https://t.me/${env.TG_BOT_USERNAME}?start=login`}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.tgBotLink}
+              >
+                <Send size={14} strokeWidth={2} />
+                <span>Открыть @{env.TG_BOT_USERNAME}</span>
+              </a>
+              <div className={styles.tgCodeRow}>
+                <Input
+                  placeholder="Код из Telegram"
+                  value={tgCode}
+                  onChange={(e) => setTgCode(e.target.value.trim())}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && tgCode.trim()) {
+                      e.preventDefault();
+                      tgMut.mutate({ code: tgCode.trim() });
+                    }
+                  }}
+                />
+                <Button
+                  type="button"
+                  variant="accent"
+                  disabled={pending || !tgCode.trim()}
+                  onClick={() => tgMut.mutate({ code: tgCode.trim() })}
+                >
+                  {tgMut.isPending ? '...' : 'Войти'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </Collapsible>
       </div>
 
       <div className={styles.footer}>

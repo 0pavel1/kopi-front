@@ -350,6 +350,10 @@
   gap: 8px;
 }
 
+.footerGridSingle {
+  grid-template-columns: 1fr;
+}
+
 .cancelLink {
   background: var(--dark);
   color: #ffffff;

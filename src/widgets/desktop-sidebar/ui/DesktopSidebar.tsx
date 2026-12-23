@@ -26,7 +26,7 @@ const NAV_ITEMS: Array<{
 export function DesktopSidebar({ currentPath, onNavigate }: DesktopSidebarProps) {
   const openAddSheet = useUiStore((s) => s.openAddSheet);
   const { data: profile } = useProfileQuery();
-  const initial = getInitialChar(profile?.name || 'Павел');
+  const initial = getInitialChar(profile?.name || '');
 
   return (
     <aside className={styles.sidebar} aria-label="Навигация">

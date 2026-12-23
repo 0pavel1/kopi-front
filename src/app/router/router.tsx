@@ -128,8 +128,11 @@ const routeTree = rootRoute.addChildren([
   appLayoutRoute.addChildren([overviewRoute, calendarRoute, cardsRoute, profileRoute]),
 ]);
 
+const routerBasepath = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 export const router = createRouter({
   routeTree,
+  basepath: routerBasepath,
   context: { queryClient },
 });
 

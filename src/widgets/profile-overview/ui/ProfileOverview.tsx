@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import type { SubReminderRule, TrialReminderRule } from '@/shared/api';
+import type { SubReminderRule, TelegramLinkDto, TrialReminderRule } from '@/shared/api';
+import { env } from '@/shared/config';
 import { getInitialChar } from '@/shared/lib';
 import {
   Badge,
@@ -25,11 +26,12 @@ import {
 import styles from './ProfileOverview.module.css';
 
 export function ProfileOverview() {
-  const { data: user, isLoading } = useProfileQuery();
+  const { data: user, isLoading, refetch: refetchProfile, isFetching: isProfileFetching } = useProfileQuery();
   const [showNameEdit, setShowNameEdit] = useState(false);
   const [showPasswordForm, setShowPasswordForm] = useState(false);
   const [pendingRemindField, setPendingRemindField] = useState<'trial' | 'sub' | null>(null);
   const [pushPending, setPushPending] = useState(false);
+  const [pendingTgLink, setPendingTgLink] = useState<TelegramLinkDto | null>(null);
 
   const updateProfile = useUpdateProfileMutation('Настройка уведомлений обновлена');
   const toggleBrowserPush = useBrowserPushToggle();
@@ -37,6 +39,14 @@ export function ProfileOverview() {
   const toggleTgNotify = useToggleTelegramNotifyMutation();
   const testTg = useTestTelegramMutation();
   const logout = useLogoutMutation();
+
+  useEffect(() => {
+    if (!pendingTgLink || user?.tgLinked) return;
+    const timer = window.setInterval(() => {
+      void refetchProfile();
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [pendingTgLink, user?.tgLinked, refetchProfile]);
 
   if (isLoading || !user) {
     return (
@@ -157,7 +167,7 @@ export function ProfileOverview() {
       <div className={styles.group}>
         <div className={styles.row}>
           <div>
-            <div className={styles.rowTitle}>@kopi_notify_bot</div>
+            <div className={styles.rowTitle}>@{env.TG_BOT_USERNAME}</div>
             <div className={styles.rowSub}>
               {user.tgLinked ? `${user.tgHandle} · привязан` : 'Не привязан'}
             </div>
@@ -185,12 +195,50 @@ export function ProfileOverview() {
               type="button"
               className={styles.actionBtn}
               disabled={linkTg.isPending}
-              onClick={() => linkTg.mutate()}
+              onClick={async () => {
+                const res = await linkTg.mutateAsync();
+                if (!res.user.tgLinked) {
+                  setPendingTgLink(res);
+                } else {
+                  setPendingTgLink(null);
+                }
+              }}
             >
-              {linkTg.isPending ? 'Привязка...' : 'Привязать'}
+              {linkTg.isPending
+                ? 'Подготовка...'
+                : pendingTgLink
+                  ? 'Обновить ссылку'
+                  : 'Привязать'}
             </button>
           )}
         </div>
+
+        {!user.tgLinked && pendingTgLink && (
+          <div className={styles.tgPendingBox}>
+            <div className={styles.tgPendingText}>
+              Перейдите в <strong>@{env.TG_BOT_USERNAME}</strong> и нажмите <strong>Start</strong>.
+              Статус обновится автоматически.
+            </div>
+            <div className={styles.tgPendingActions}>
+              <a
+                href={pendingTgLink.botUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.tgOpenLink}
+              >
+                Открыть @{env.TG_BOT_USERNAME}
+              </a>
+              <button
+                type="button"
+                className={styles.actionBtn}
+                disabled={isProfileFetching}
+                onClick={() => void refetchProfile()}
+              >
+                {isProfileFetching ? 'Проверка...' : 'Проверить'}
+              </button>
+            </div>
+          </div>
+        )}
 
         {user.tgLinked && (
           <button

@@ -2,7 +2,7 @@ export function normalizeServiceName(name: string): string {
   return (name || '').trim().toLowerCase();
 }
 
-export function getInitialChar(name: string, fallback = 'П'): string {
+export function getInitialChar(name: string, fallback = '•'): string {
   return (name || fallback).trim().slice(0, 1).toUpperCase() || fallback;
 }
 

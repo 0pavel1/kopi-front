@@ -7,6 +7,7 @@ import {
   type LoginRequestDto,
   type RegisterRequestDto,
   type TelegramAuthPayloadDto,
+  type TelegramCodeAuthPayloadDto,
 } from '@/shared/api';
 import { useSessionStore, useToastStore } from '@/shared/model';
 import { cardQueryKeys } from '@/entities/card';
@@ -66,24 +67,15 @@ export function useTelegramAuthMutation() {
   const showToast = useToastStore((s) => s.showToast);
 
   return useMutation({
-    mutationFn: async (payload?: TelegramAuthPayloadDto) => {
-      const { data } = await apiClient.post<AuthSessionDto>(
-        API_PATHS.AUTH.TELEGRAM,
-        payload ?? {
-          id: 10001,
-          first_name: 'Павел',
-          username: 'pavel_user',
-          auth_date: Math.floor(Date.now() / 1000),
-          hash: 'mock_tg_hash',
-        }
-      );
+    mutationFn: async (payload: TelegramCodeAuthPayloadDto | TelegramAuthPayloadDto) => {
+      const { data } = await apiClient.post<AuthSessionDto>(API_PATHS.AUTH.TELEGRAM, payload);
       return data;
     },
     onSuccess: async (session) => {
       await applySession(session);
       showToast('Вход через Telegram выполнен');
     },
-    onError: (err) => showToast(getApiErrorMessage(err)),
+    onError: (err) => showToast(getApiErrorMessage(err, 'Неверный или истёкший код')),
   });
 }
 
